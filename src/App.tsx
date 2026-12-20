@@ -8,8 +8,8 @@ import {
 } from "./data/catalog";
 import "./index.css";
 
-const SHOP_WHATSAPP = "919999999999"; // Replace with 91 + 10-digit WhatsApp number
-const SHOP_PHONE = "+919999999999";
+const SHOP_WHATSAPP = "9412040584"; 
+const SHOP_PHONE = "9997030555";
 
 const GROUPS: ("All" | CategoryGroup)[] = [
   "All",
