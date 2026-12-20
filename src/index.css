@@ -37,6 +37,66 @@ body {
   margin-bottom: 12px;
 }
 
+.shop-hero {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin-bottom: 14px;
+  background: #18181b;
+}
+
+.shop-hero img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+  cursor: pointer;
+}
+
+.shop-hero-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 12px 10px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.shop-hero-caption strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.shop-hero-caption span {
+  font-size: 0.78rem;
+  opacity: 0.92;
+}
+
+.shop-zoom-btn {
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lightbox-img {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #111;
+}
+
 .brand-row {
   display: flex;
   justify-content: space-between;

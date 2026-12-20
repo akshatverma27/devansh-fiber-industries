@@ -91,6 +91,8 @@ export default function App() {
   const [qty, setQty] = useState<string>("50");
   const [cityPin, setCityPin] = useState<string>("");
   const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
+  const [showShopPhoto, setShowShopPhoto] = useState<boolean>(false);
+  const [shopPhotoMissing, setShopPhotoMissing] = useState<boolean>(false);
 
   const visibleLeaves = useMemo(
     () =>
@@ -132,6 +134,34 @@ export default function App() {
   return (
     <div className="app-shell">
       <header className="topbar">
+        {!shopPhotoMissing && (
+          <div className="shop-hero">
+            <img
+              src="/images/shop-front.webp"
+              alt="Devansh Fiber Industries shop front — देवांश फाइबर इण्डस्ट्रीज़"
+              onClick={() => setShowShopPhoto(true)}
+              onError={() => setShopPhotoMissing(true)}
+            />
+            <div className="shop-hero-caption">
+              <div>
+                <strong>देवांश फाइबर इण्डस्ट्रीज़ (वर्मा)</strong>
+                <span>
+                  {lang === "hi"
+                    ? "दुकान पहचानें • दरवाज़े, चौखट, शीट व WPC"
+                    : "Recognize Our Shop • Doors, Chaukhat, Sheets & WPC"}
+                </span>
+              </div>
+              <button
+                type="button"
+                className="shop-zoom-btn"
+                onClick={() => setShowShopPhoto(true)}
+              >
+                {lang === "hi" ? "बड़ा देखें" : "View Shop"}
+              </button>
+            </div>
+          </div>
+        )}
+
         <div className="brand-row">
           <div>
             <h1 className="brand-title">Devansh Fiber Industries</h1>
@@ -313,6 +343,23 @@ export default function App() {
           WhatsApp Quote
         </a>
       </div>
+
+      {showShopPhoto && (
+        <div className="modal-backdrop" onClick={() => setShowShopPhoto(false)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <img
+              className="lightbox-img"
+              src="/images/shop-front.webp"
+              alt="Devansh Fiber Industries storefront"
+            />
+            <div className="modal-actions" style={{ marginTop: 12 }}>
+              <button type="button" onClick={() => setShowShopPhoto(false)}>
+                {lang === "hi" ? "बंद करें" : "Close"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {quoteItem && (
         <div className="modal-backdrop" onClick={() => setQuoteItem(null)}>
