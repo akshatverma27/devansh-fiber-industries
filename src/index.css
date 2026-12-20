@@ -127,8 +127,8 @@ body {
 .shop-thumb-btn {
   position: relative;
   flex: 0 0 auto;
-  width: 64px;
-  height: 64px;
+  width: 72px;
+  height: 72px;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -148,7 +148,7 @@ body {
 .shop-thumb-btn span {
   position: absolute;
   inset: auto 0 0 0;
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(0, 0, 0, 0.78);
   color: #fff;
   font-size: 0.68rem;
   font-weight: 700;
@@ -432,6 +432,14 @@ body {
   background: var(--surface);
   border-radius: 18px;
   padding: 18px;
+}
+
+.lightbox-img {
+  width: 100%;
+  max-height: 70svh;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #111;
 }
 
 .modal-card label {

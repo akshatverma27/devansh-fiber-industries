@@ -92,6 +92,7 @@ export default function App() {
   const [cityPin, setCityPin] = useState<string>("");
   const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
   const [showWelcomeShop, setShowWelcomeShop] = useState<boolean>(true);
+  const [showShopLightbox, setShowShopLightbox] = useState<boolean>(false);
   const [shopPhotoMissing, setShopPhotoMissing] = useState<boolean>(false);
 
   const visibleLeaves = useMemo(
@@ -187,11 +188,11 @@ export default function App() {
               <button
                 type="button"
                 className="shop-thumb-btn"
-                onClick={() => setShowWelcomeShop(true)}
-                aria-label="View full shop photo"
+                onClick={() => setShowShopLightbox(true)}
+                aria-label="View shop photo"
               >
                 <img src="/images/shop-front.webp" alt="Shop" />
-                <span>Shop</span>
+                <span>View Shop</span>
               </button>
             )}
             <div>
@@ -376,6 +377,26 @@ export default function App() {
           WhatsApp Quote
         </a>
       </div>
+
+      {showShopLightbox && (
+        <div className="modal-backdrop" onClick={() => setShowShopLightbox(false)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h3 style={{ marginTop: 0, marginBottom: 10 }}>
+              देवांश फाइबर इण्डस्ट्रीज़ (वर्मा)
+            </h3>
+            <img
+              className="lightbox-img"
+              src="/images/shop-front.webp"
+              alt="Devansh Fiber Industries storefront"
+            />
+            <div className="modal-actions" style={{ marginTop: 12 }}>
+              <button type="button" onClick={() => setShowShopLightbox(false)}>
+                {lang === "hi" ? "बंद करें" : "Close"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {quoteItem && (
         <div className="modal-backdrop" onClick={() => setQuoteItem(null)}>
