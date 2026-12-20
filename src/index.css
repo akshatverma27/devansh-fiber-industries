@@ -79,9 +79,16 @@ body {
 }
 
 .welcome-overlay p {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-size: 0.95rem;
   opacity: 0.95;
+}
+
+.slogan-welcome {
+  margin: 2px 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fde68a;
 }
 
 .enter-btn {
@@ -99,7 +106,7 @@ body {
 .app-shell {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 14px 14px 96px;
+  padding: 14px 14px 104px;
 }
 
 .topbar {
@@ -185,6 +192,17 @@ body {
   margin: 6px 0 0;
   font-size: 0.95rem;
   color: var(--muted);
+}
+
+.slogan-strip {
+  margin: 12px 0 4px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  color: #78350f;
+  font-size: 0.94rem;
+  font-weight: 700;
 }
 
 .lang-toggle {
@@ -396,6 +414,18 @@ body {
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
+}
+
+.slogan-footer {
+  margin: 18px 0 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-align: center;
+  color: var(--ink);
+  font-size: 0.98rem;
+  font-weight: 700;
 }
 
 .sticky-bar {

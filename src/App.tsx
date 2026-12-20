@@ -13,6 +13,12 @@ const SHOP_PHONE = "+919997030555";
 const COMMON_SUMMARY =
   "Fiber Doors , Fiber Door Frame (Chaukhat) , Fiber Sheet (Nalidar) , Bath Tubs , Flower Pot & Alstone(WPC)";
 
+const SLOGANS = {
+  welcome: "काम एक नंबर, भरोसा पीढ़ियों का।",
+  aboveCategories: "ठेकेदार की पहली पसंद, घरवाले का पक्का भरोसा।",
+  belowLoadMore: "सस्ता नहीं, टिकाऊ माल — यही असली बचत।",
+} as const;
+
 const GROUPS: ("All" | CategoryGroup)[] = [
   "All",
   "Fiber Doors",
@@ -152,6 +158,7 @@ export default function App() {
             <span className="welcome-badge">देवांश फाइबर इण्डस्ट्रीज़ (वर्मा)</span>
             <h1>Devansh Fiber Industries</h1>
             <p>{COMMON_SUMMARY}</p>
+            <p className="slogan-welcome">{SLOGANS.welcome}</p>
             <button type="button" className="enter-btn" onClick={enterCatalog}>
               {lang === "hi" ? "सामान व रेट देखें →" : "Enter Catalog / सामान देखें →"}
             </button>
@@ -241,6 +248,8 @@ export default function App() {
             </button>
           </div>
         </div>
+
+        <p className="slogan-strip">{SLOGANS.aboveCategories}</p>
 
         <div className="rail-label">
           {lang === "hi" ? "श्रेणी चुनें" : "1. Category / श्रेणी"}
@@ -375,6 +384,8 @@ export default function App() {
         </div>
       )}
 
+      <p className="slogan-footer">{SLOGANS.belowLoadMore}</p>
+
       <div className="sticky-bar">
         <a className="btn-call" href={`tel:${SHOP_PHONE}`}>
           Call Shop / फ़ोन करें
@@ -437,7 +448,7 @@ export default function App() {
               <input
                 value={cityPin}
                 onChange={(e) => setCityPin(e.target.value)}
-                placeholder="e.g. Agra 282001"
+                placeholder="e.g. Meerut 250001"
               />
             </label>
             <div className="modal-actions">
