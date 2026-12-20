@@ -127,7 +127,7 @@ export default function App() {
   const sendWhatsAppQuote = () => {
     if (!quoteItem) return;
     const text = encodeURIComponent(
-      `Namaste Devansh Fiber Industries, mujhe rate chahiye:\nItem: ${quoteItem.leaf.name} (${quoteItem.designNumber})\nQty: ${qty}\nArea/PIN: ${cityPin || "Not shared"}`
+      `Namaste Verma ji, mujhe rate chahiye:\nItem: ${quoteItem.leaf.name} (${quoteItem.designNumber})\nQty: ${qty}\nArea/PIN: ${cityPin || "Not shared"}`
     );
     window.open(
       `https://wa.me/${SHOP_WHATSAPP}?text=${text}`,
@@ -384,7 +384,7 @@ export default function App() {
         <a
           className="btn-wa"
           href={`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(
-            `Namaste, mujhe ${activeLeaf.name} ki catalog & rate chahiye.`
+            `Namaste Verma ji, mujhe ${activeLeaf.name} ki catalog & rate chahiye.`
           )}`}
           target="_blank"
           rel="noopener noreferrer"
