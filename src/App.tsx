@@ -182,26 +182,41 @@ export default function App() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <div className="brand-row">
-          <div className="brand-left">
-            {!shopPhotoMissing && (
+        {!shopPhotoMissing && (
+          <div className="shop-banner">
+            <img
+              src="/images/shop-front.webp"
+              alt="Devansh Fiber Industries shop front — देवांश फाइबर इण्डस्ट्रीज़"
+              onClick={() => setShowShopLightbox(true)}
+              onError={() => setShopPhotoMissing(true)}
+            />
+            <div className="shop-banner-caption">
+              <div>
+                <strong>देवांश फाइबर इण्डस्ट्रीज़ (वर्मा)</strong>
+                <span>
+                  {lang === "hi"
+                    ? "दुकान पहचानें • दरवाज़े, चौखट, शीट व WPC"
+                    : "Recognize Our Shop • Doors, Chaukhat, Sheets & WPC"}
+                </span>
+              </div>
               <button
                 type="button"
-                className="shop-thumb-btn"
+                className="shop-view-btn"
                 onClick={() => setShowShopLightbox(true)}
-                aria-label="View shop photo"
               >
-                <img src="/images/shop-front.webp" alt="Shop" />
-                <span>View Shop</span>
+                {lang === "hi" ? "बड़ा देखें" : "View Shop"}
               </button>
-            )}
-            <div>
-              <h1 className="brand-title">Devansh Fiber Industries</h1>
-              <p className="brand-sub">
-                {lang !== "en" && "देवांश फाइबर इंडस्ट्रीज़ • "}
-                Doors, Fiber Door Frame (Chaukhat), Sheets, Bath Tubs, Bulk Pots &amp; WPC
-              </p>
             </div>
+          </div>
+        )}
+
+        <div className="brand-row">
+          <div>
+            <h1 className="brand-title">Devansh Fiber Industries</h1>
+            <p className="brand-sub">
+              {lang !== "en" && "देवांश फाइबर इंडस्ट्रीज़ • "}
+              Doors, Fiber Door Frame (Chaukhat), Sheets, Bath Tubs, Bulk Pots &amp; WPC
+            </p>
           </div>
 
           <div className="lang-toggle" aria-label="Language">
