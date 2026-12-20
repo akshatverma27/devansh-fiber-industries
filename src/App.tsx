@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   buildSlotsForLeaf,
   CATALOG_LEAVES,
@@ -91,18 +91,8 @@ export default function App() {
   const [qty, setQty] = useState<string>("50");
   const [cityPin, setCityPin] = useState<string>("");
   const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
-  const [showShopPhoto, setShowShopPhoto] = useState<boolean>(false);
+  const [showWelcomeShop, setShowWelcomeShop] = useState<boolean>(true);
   const [shopPhotoMissing, setShopPhotoMissing] = useState<boolean>(false);
-  const [isShrunk, setIsShrunk] = useState<boolean>(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setIsShrunk(window.scrollY > 90);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const visibleLeaves = useMemo(
     () =>
@@ -128,6 +118,11 @@ export default function App() {
     setQuoteItem({ leaf: activeLeaf, sku, designNumber });
   };
 
+  const enterCatalog = () => {
+    setShowWelcomeShop(false);
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  };
+
   const sendWhatsAppQuote = () => {
     if (!quoteItem) return;
     const text = encodeURIComponent(
@@ -141,45 +136,73 @@ export default function App() {
     setQuoteItem(null);
   };
 
+  if (showWelcomeShop && !shopPhotoMissing) {
+    return (
+      <div className="welcome-screen">
+        <div className="welcome-card">
+          <img
+            src="/images/shop-front.webp"
+            alt="Devansh Fiber Industries shop front — देवांश फाइबर इण्डस्ट्रीज़"
+            onError={() => setShopPhotoMissing(true)}
+          />
+          <div className="welcome-overlay">
+            <span className="welcome-badge">देवांश फाइबर इण्डस्ट्रीज़ (वर्मा)</span>
+            <h1>Devansh Fiber Industries</h1>
+            <p>
+              {lang === "hi"
+                ? "दरवाज़े, चौखट, शीट, बाथ टब, थोक गमले व WPC"
+                : "Doors, Fiber Door Frame (Chaukhat), Sheets, Bath Tubs, Bulk Pots & WPC"}
+            </p>
+            <button type="button" className="enter-btn" onClick={enterCatalog}>
+              {lang === "hi" ? "सामान व रेट देखें →" : "Enter Catalog / सामान देखें →"}
+            </button>
+          </div>
+        </div>
+
+        <div className="sticky-bar">
+          <a className="btn-call" href={`tel:${SHOP_PHONE}`}>
+            Call Shop / फ़ोन करें
+          </a>
+          <a
+            className="btn-wa"
+            href={`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(
+              "Namaste Devansh Fiber Industries, mujhe catalog & rate chahiye."
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp Quote
+          </a>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="app-shell">
       <header className="topbar">
-        {!shopPhotoMissing && (
-          <div className={`shop-hero ${isShrunk ? "shop-hero--shrunk" : ""}`}>
-            <img
-              src="/images/shop-front.webp"
-              alt="Devansh Fiber Industries shop front — देवांश फाइबर इण्डस्ट्रीज़"
-              onClick={() => setShowShopPhoto(true)}
-              onError={() => setShopPhotoMissing(true)}
-            />
-            <div className="shop-hero-caption">
-              <div>
-                <strong>देवांश फाइबर इण्डस्ट्रीज़ (वर्मा)</strong>
-                <span>
-                  {lang === "hi"
-                    ? "दुकान पहचानें • दरवाज़े, चौखट, शीट व WPC"
-                    : "Recognize Our Shop • Doors, Chaukhat, Sheets & WPC"}
-                </span>
-              </div>
+        <div className="brand-row">
+          <div className="brand-left">
+            {!shopPhotoMissing && (
               <button
                 type="button"
-                className="shop-zoom-btn"
-                onClick={() => setShowShopPhoto(true)}
+                className="shop-thumb-btn"
+                onClick={() => setShowWelcomeShop(true)}
+                aria-label="View full shop photo"
               >
-                {lang === "hi" ? "बड़ा देखें" : "View Shop"}
+                <img src="/images/shop-front.webp" alt="Shop" />
+                <span>Shop</span>
               </button>
+            )}
+            <div>
+              <h1 className="brand-title">Devansh Fiber Industries</h1>
+              <p className="brand-sub">
+                {lang !== "en" && "देवांश फाइबर इंडस्ट्रीज़ • "}
+                Doors, Fiber Door Frame (Chaukhat), Sheets, Bath Tubs, Bulk Pots &amp; WPC
+              </p>
             </div>
           </div>
-        )}
 
-        <div className="brand-row">
-          <div>
-            <h1 className="brand-title">Devansh Fiber Industries</h1>
-            <p className="brand-sub">
-              {lang !== "en" && "देवांश फाइबर इंडस्ट्रीज़ • "}
-              Doors, Fiber Door Frame (Chaukhat), Sheets, Bath Tubs, Bulk Pots &amp; WPC
-            </p>
-          </div>
           <div className="lang-toggle" aria-label="Language">
             <button
               type="button"
@@ -353,23 +376,6 @@ export default function App() {
           WhatsApp Quote
         </a>
       </div>
-
-      {showShopPhoto && (
-        <div className="modal-backdrop" onClick={() => setShowShopPhoto(false)}>
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <img
-              className="lightbox-img"
-              src="/images/shop-front.webp"
-              alt="Devansh Fiber Industries storefront"
-            />
-            <div className="modal-actions" style={{ marginTop: 12 }}>
-              <button type="button" onClick={() => setShowShopPhoto(false)}>
-                {lang === "hi" ? "बंद करें" : "Close"}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {quoteItem && (
         <div className="modal-backdrop" onClick={() => setQuoteItem(null)}>
