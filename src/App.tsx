@@ -10,6 +10,8 @@ import "./index.css";
 
 const SHOP_WHATSAPP = "919412040584";
 const SHOP_PHONE = "+919997030555";
+const COMMON_SUMMARY =
+  "Fiber Doors , Fiber Door Frame (Chaukhat) , Fiber Sheet (Nalidar) , Bath Tubs , Flower Pot & Alstone(WPC)";
 
 const GROUPS: ("All" | CategoryGroup)[] = [
   "All",
@@ -149,11 +151,7 @@ export default function App() {
           <div className="welcome-overlay">
             <span className="welcome-badge">देवांश फाइबर इण्डस्ट्रीज़ (वर्मा)</span>
             <h1>Devansh Fiber Industries</h1>
-            <p>
-              {lang === "hi"
-                ? "दरवाज़े, चौखट, शीट, बाथ टब, थोक गमले व WPC"
-                : "Doors, Fiber Door Frame (Chaukhat), Sheets, Bath Tubs, Bulk Pots & WPC"}
-            </p>
+            <p>{COMMON_SUMMARY}</p>
             <button type="button" className="enter-btn" onClick={enterCatalog}>
               {lang === "hi" ? "सामान व रेट देखें →" : "Enter Catalog / सामान देखें →"}
             </button>
@@ -195,8 +193,8 @@ export default function App() {
                 <strong>देवांश फाइबर इण्डस्ट्रीज़ (वर्मा)</strong>
                 <span>
                   {lang === "hi"
-                    ? "दुकान पहचानें • दरवाज़े, चौखट, शीट व WPC"
-                    : "Recognize Our Shop • Doors, Chaukhat, Sheets & WPC"}
+                    ? "दुकान पहचानें • दरवाज़े, चौखट, नालीदार शीट व WPC"
+                    : `Recognize Our Shop • ${COMMON_SUMMARY}`}
                 </span>
               </div>
               <button
@@ -215,7 +213,7 @@ export default function App() {
             <h1 className="brand-title">Devansh Fiber Industries</h1>
             <p className="brand-sub">
               {lang !== "en" && "देवांश फाइबर इंडस्ट्रीज़ • "}
-              Doors, Fiber Door Frame (Chaukhat), Sheets, Bath Tubs, Bulk Pots &amp; WPC
+              {COMMON_SUMMARY}
             </p>
           </div>
 
