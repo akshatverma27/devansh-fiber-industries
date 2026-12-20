@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   buildSlotsForLeaf,
   CATALOG_LEAVES,
@@ -8,8 +8,8 @@ import {
 } from "./data/catalog";
 import "./index.css";
 
-const SHOP_WHATSAPP = "9412040584"; 
-const SHOP_PHONE = "9997030555";
+const SHOP_WHATSAPP = "919412040584";
+const SHOP_PHONE = "+919997030555";
 
 const GROUPS: ("All" | CategoryGroup)[] = [
   "All",
@@ -93,6 +93,16 @@ export default function App() {
   const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
   const [showShopPhoto, setShowShopPhoto] = useState<boolean>(false);
   const [shopPhotoMissing, setShopPhotoMissing] = useState<boolean>(false);
+  const [isShrunk, setIsShrunk] = useState<boolean>(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsShrunk(window.scrollY > 90);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const visibleLeaves = useMemo(
     () =>
@@ -135,7 +145,7 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         {!shopPhotoMissing && (
-          <div className="shop-hero">
+          <div className={`shop-hero ${isShrunk ? "shop-hero--shrunk" : ""}`}>
             <img
               src="/images/shop-front.webp"
               alt="Devansh Fiber Industries shop front — देवांश फाइबर इण्डस्ट्रीज़"
