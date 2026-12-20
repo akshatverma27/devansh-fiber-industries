@@ -1,177 +1,362 @@
 import { useMemo, useState } from "react";
-import { buildSlotsForLeaf, CATALOG_LEAVES, type CategoryLeaf } from "./data/catalog";
+import {
+  buildSlotsForLeaf,
+  CATALOG_LEAVES,
+  type CategoryGroup,
+  type CategoryLeaf,
+  type VisualKind,
+} from "./data/catalog";
+import "./index.css";
 
-const GROUPS = [
+const SHOP_WHATSAPP = "919999999999"; // Replace with 91 + 10-digit WhatsApp number
+const SHOP_PHONE = "+919999999999";
+
+const GROUPS: ("All" | CategoryGroup)[] = [
   "All",
   "Fiber Doors",
   "Fiber Sheets",
   "Fiber Bath Tubs",
-  "Fiber Chaukhat",
+  "Fiber Door Frame (Fiber Chaukhat)",
   "Flower Pots (Bulk Only)",
   "Alstone Products (WPC)",
-] as const;
+];
+
+const GROUP_HINDI: Record<"All" | CategoryGroup, string> = {
+  All: "सभी सामान",
+  "Fiber Doors": "फाइबर दरवाज़े",
+  "Fiber Sheets": "फाइबर शीट",
+  "Fiber Bath Tubs": "बाथ टब",
+  "Fiber Door Frame (Fiber Chaukhat)": "फाइबर चौखट",
+  "Flower Pots (Bulk Only)": "थोक गमले",
+  "Alstone Products (WPC)": "अल्स्टोन WPC",
+};
+
+function CategoryIcon({ kind }: { kind: VisualKind }) {
+  switch (kind) {
+    case "door":
+      return (
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#b45309" strokeWidth="2">
+          <rect x="5" y="2" width="14" height="20" rx="2" />
+          <circle cx="15.5" cy="12" r="1.2" fill="#b45309" />
+        </svg>
+      );
+    case "frame":
+      return (
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#b45309" strokeWidth="2.4">
+          <path d="M4 21V4h16v17" />
+          <path d="M8 21V8h8v13" strokeDasharray="3 2" />
+        </svg>
+      );
+    case "sheet":
+      return (
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#b45309" strokeWidth="2">
+          <path d="M3 8c2-3 4-3 6 0s4 3 6 0 4-3 6 0" />
+          <path d="M3 16c2-3 4-3 6 0s4 3 6 0 4-3 6 0" />
+        </svg>
+      );
+    case "tub":
+      return (
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#b45309" strokeWidth="2">
+          <path d="M4 12h16v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-4Z" />
+          <path d="M6 12V6a2 2 0 0 1 4 0" />
+        </svg>
+      );
+    case "pot":
+      return (
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#b45309" strokeWidth="2">
+          <path d="M5 7h14l-2 12H7L5 7Z" />
+          <path d="M4 4h16v3H4z" />
+        </svg>
+      );
+    case "wpc":
+      return (
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#b45309" strokeWidth="2">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M9 4v16M15 4v16" />
+        </svg>
+      );
+  }
+}
 
 export default function App() {
-  const [selectedGroup, setSelectedGroup] = useState<(typeof GROUPS)[number]>("All");
+  const [lang, setLang] = useState<"both" | "hi" | "en">("both");
+  const [selectedGroup, setSelectedGroup] = useState<"All" | CategoryGroup>("All");
   const [activeLeafId, setActiveLeafId] = useState<string>(CATALOG_LEAVES[0].id);
   const [visibleCount, setVisibleCount] = useState<number>(12);
-  const [quoteItem, setQuoteItem] = useState<{ leaf: CategoryLeaf; sku: string; title: string } | null>(null);
+  const [quoteItem, setQuoteItem] = useState<{
+    leaf: CategoryLeaf;
+    sku: string;
+    designNumber: string;
+  } | null>(null);
   const [qty, setQty] = useState<string>("50");
   const [cityPin, setCityPin] = useState<string>("");
+  const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
 
   const visibleLeaves = useMemo(
-    () => (selectedGroup === "All" ? CATALOG_LEAVES : CATALOG_LEAVES.filter((l) => l.group === selectedGroup)),
+    () =>
+      selectedGroup === "All"
+        ? CATALOG_LEAVES
+        : CATALOG_LEAVES.filter((l) => l.group === selectedGroup),
     [selectedGroup]
   );
 
   const activeLeaf = useMemo(
-    () => visibleLeaves.find((l) => l.id === activeLeafId) ?? visibleLeaves[0] ?? CATALOG_LEAVES[0],
+    () =>
+      visibleLeaves.find((l) => l.id === activeLeafId) ??
+      visibleLeaves[0] ??
+      CATALOG_LEAVES[0],
     [visibleLeaves, activeLeafId]
   );
 
   const slots = useMemo(() => buildSlotsForLeaf(activeLeaf), [activeLeaf]);
   const shownSlots = slots.slice(0, visibleCount);
 
-  const openQuote = (sku: string, title: string) => {
-    setQty(activeLeaf.bulkOnly ? "100" : "10");
-    setQuoteItem({ leaf: activeLeaf, sku, title });
+  const openQuote = (sku: string, designNumber: string) => {
+    setQty(activeLeaf.bulkOnly ? "100" : "5");
+    setQuoteItem({ leaf: activeLeaf, sku, designNumber });
+  };
+
+  const sendWhatsAppQuote = () => {
+    if (!quoteItem) return;
+    const text = encodeURIComponent(
+      `Namaste Devansh Fiber Industries, mujhe rate chahiye:\nItem: ${quoteItem.leaf.name} (${quoteItem.designNumber})\nQty: ${qty}\nArea/PIN: ${cityPin || "Not shared"}`
+    );
+    window.open(
+      `https://wa.me/${SHOP_WHATSAPP}?text=${text}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+    setQuoteItem(null);
   };
 
   return (
-    <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 1240, margin: "0 auto", padding: 20 }}>
-      <header style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginBottom: 16 }}>
-        <div>
-          <h1 style={{ margin: 0 }}>Devansh Fiber Industries</h1>
-          <p style={{ margin: "4px 0 0", color: "#555" }}>
-            Local frontend preview — {activeLeaf.slotCount} image slots ready in <code>public/images/catalog/{activeLeaf.folder}/</code>
-          </p>
+    <div className="app-shell">
+      <header className="topbar">
+        <div className="brand-row">
+          <div>
+            <h1 className="brand-title">Devansh Fiber Industries</h1>
+            <p className="brand-sub">
+              {lang !== "en" && "देवांश फाइबर इंडस्ट्रीज़ • "}
+              Doors, Fiber Door Frame (Chaukhat), Sheets, Bath Tubs, Bulk Pots &amp; WPC
+            </p>
+          </div>
+          <div className="lang-toggle" aria-label="Language">
+            <button
+              type="button"
+              className={lang === "both" ? "active" : ""}
+              onClick={() => setLang("both")}
+            >
+              हिंदी + EN
+            </button>
+            <button
+              type="button"
+              className={lang === "hi" ? "active" : ""}
+              onClick={() => setLang("hi")}
+            >
+              हिंदी
+            </button>
+            <button
+              type="button"
+              className={lang === "en" ? "active" : ""}
+              onClick={() => setLang("en")}
+            >
+              EN
+            </button>
+          </div>
+        </div>
+
+        <div className="rail-label">
+          {lang === "hi" ? "श्रेणी चुनें" : "1. Category / श्रेणी"}
+        </div>
+        <div className="scroll-rail">
+          {GROUPS.map((group) => (
+            <button
+              type="button"
+              key={group}
+              className={`chip-btn ${selectedGroup === group ? "active" : ""}`}
+              onClick={() => {
+                setSelectedGroup(group);
+                setVisibleCount(12);
+                const first =
+                  group === "All"
+                    ? CATALOG_LEAVES[0]
+                    : CATALOG_LEAVES.find((l) => l.group === group);
+                if (first) setActiveLeafId(first.id);
+              }}
+            >
+              {lang === "hi"
+                ? GROUP_HINDI[group]
+                : lang === "en"
+                  ? group
+                  : `${group} • ${GROUP_HINDI[group]}`}
+            </button>
+          ))}
+        </div>
+
+        <div className="rail-label">
+          {lang === "hi" ? "डिज़ाइन प्रकार चुनें" : "2. Sub-Category / प्रकार"}
+        </div>
+        <div className="scroll-rail">
+          {visibleLeaves.map((leaf) => (
+            <button
+              type="button"
+              key={leaf.id}
+              className={`chip-btn ${leaf.id === activeLeaf.id ? "active" : ""}`}
+              onClick={() => {
+                setActiveLeafId(leaf.id);
+                setVisibleCount(12);
+              }}
+            >
+              {lang === "hi" ? leaf.hindiName : leaf.shortLabel} ({leaf.slotCount})
+            </button>
+          ))}
         </div>
       </header>
 
-      {/* Top Category Segregation */}
-      <nav style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
-        {GROUPS.map((group) => (
-          <button
-            key={group}
-            onClick={() => {
-              setSelectedGroup(group);
-              setVisibleCount(12);
-              const first = group === "All" ? CATALOG_LEAVES[0] : CATALOG_LEAVES.find((l) => l.group === group);
-              if (first) setActiveLeafId(first.id);
-            }}
-            style={{
-              padding: "8px 12px",
-              cursor: "pointer",
-              fontWeight: selectedGroup === group ? 700 : 400,
-            }}
-          >
-            {group}
-          </button>
-        ))}
-      </nav>
-
-      {/* Sub-category / Leaf Selector */}
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 18 }}>
-        {visibleLeaves.map((leaf) => (
-          <button
-            key={leaf.id}
-            onClick={() => {
-              setActiveLeafId(leaf.id);
-              setVisibleCount(12);
-            }}
-            style={{
-              padding: "6px 10px",
-              cursor: "pointer",
-              border: leaf.id === activeLeaf.id ? "2px solid #111" : "1px solid #ccc",
-            }}
-          >
-            {leaf.name} ({leaf.slotCount})
-          </button>
-        ))}
-      </div>
-
-      {/* Bulk-only / Catalogue Notices */}
       {activeLeaf.bulkOnly && (
-        <div style={{ padding: 12, background: "#fef3c7", border: "1px solid #f59e0b", marginBottom: 16 }}>
-          <strong>Bulk / Wholesale Orders Only:</strong> {activeLeaf.moqNote}
+        <div className="banner bulk">
+          <strong>थोक / Bulk Order Only:</strong> {activeLeaf.moqNote}
         </div>
       )}
       {activeLeaf.stockNote && (
-        <div style={{ padding: 12, background: "#eff6ff", border: "1px solid #93c5fd", marginBottom: 16 }}>
-          <strong>Catalogue Note:</strong> {activeLeaf.stockNote}
+        <div className="banner info">
+          <strong>दुकान नोट:</strong> {activeLeaf.stockNote}
         </div>
       )}
 
-      {/* 25-30 Image Slot Grid */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 14 }}>
-        {shownSlots.map((slot) => (
-          <article key={slot.sku} style={{ border: "1px solid #ddd", borderRadius: 8, overflow: "hidden" }}>
-            <img
-              src={slot.imagePath}
-              alt={slot.title}
-              loading="lazy"
-              onError={(e) => {
-                const img = e.currentTarget;
-                if (img.dataset.fallbackApplied) return;
-                img.dataset.fallbackApplied = "1";
-                img.src = slot.fallbackSvg;
-              }}
-              style={{ width: "100%", height: 170, objectFit: "cover", display: "block" }}
-            />
-            <div style={{ padding: 10 }}>
-              <div style={{ fontSize: 12, color: "#666" }}>{slot.sku}</div>
-              <div style={{ fontWeight: 600, margin: "4px 0 8px" }}>{slot.title}</div>
-              <button onClick={() => openQuote(slot.sku, slot.title)} style={{ width: "100%", padding: 8, cursor: "pointer" }}>
-                {activeLeaf.bulkOnly ? "Request Bulk Quote" : "Request Quote"}
-              </button>
-            </div>
-          </article>
-        ))}
+      <div className="section-head">
+        <h2>{lang === "hi" ? activeLeaf.hindiName : activeLeaf.name}</h2>
+        <span>{activeLeaf.subtitle}</span>
       </div>
 
+      <main className="grid">
+        {shownSlots.map((slot) => {
+          const hasPhoto = Boolean(loadedImages[slot.sku]);
+          return (
+            <article className="card" key={slot.sku}>
+              <div className="card-visual">
+                <img
+                  src={slot.imagePath}
+                  alt={slot.title}
+                  loading="lazy"
+                  onLoad={() =>
+                    setLoadedImages((prev) => ({ ...prev, [slot.sku]: true }))
+                  }
+                  onError={() =>
+                    setLoadedImages((prev) => ({ ...prev, [slot.sku]: false }))
+                  }
+                  style={{ display: hasPhoto ? "block" : "none" }}
+                />
+                {!hasPhoto && (
+                  <div className="placeholder-art">
+                    <CategoryIcon kind={activeLeaf.kind} />
+                    <span className="placeholder-tag">{slot.designNumber}</span>
+                  </div>
+                )}
+              </div>
+              <div className="card-body">
+                <h3 className="card-title">
+                  {lang === "hi"
+                    ? `${activeLeaf.hindiName} • ${slot.designNumber}`
+                    : slot.title}
+                </h3>
+                {lang === "both" && (
+                  <div className="card-hindi">{activeLeaf.hindiName}</div>
+                )}
+                <button
+                  type="button"
+                  className={`quote-btn ${activeLeaf.bulkOnly ? "bulk" : ""}`}
+                  onClick={() => openQuote(slot.sku, slot.designNumber)}
+                >
+                  {activeLeaf.bulkOnly
+                    ? lang === "hi"
+                      ? "थोक रेट पूछें"
+                      : "Bulk Rate / थोक रेट"
+                    : lang === "hi"
+                      ? "रेट पूछें"
+                      : "Get Rate / रेट पूछें"}
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </main>
+
       {visibleCount < slots.length && (
-        <div style={{ marginTop: 18, textAlign: "center" }}>
-          <button onClick={() => setVisibleCount((c) => Math.min(c + 12, slots.length))} style={{ padding: "10px 18px", cursor: "pointer" }}>
-            Load More ({slots.length - visibleCount} remaining)
+        <div className="load-more-wrap">
+          <button
+            type="button"
+            className="load-more-btn"
+            onClick={() =>
+              setVisibleCount((c) => Math.min(c + 12, slots.length))
+            }
+          >
+            {lang === "hi"
+              ? `और डिज़ाइन देखें (${slots.length - visibleCount} बाकी)`
+              : `Show More Designs (${slots.length - visibleCount} left)`}
           </button>
         </div>
       )}
 
-      {/* Quote / Bulk Inquiry Modal */}
-      {quoteItem && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0,0,0,0.55)",
-            display: "grid",
-            placeItems: "center",
-            padding: 16,
-          }}
+      <div className="sticky-bar">
+        <a className="btn-call" href={`tel:${SHOP_PHONE}`}>
+          Call Shop / फ़ोन करें
+        </a>
+        <a
+          className="btn-wa"
+          href={`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(
+            `Namaste, mujhe ${activeLeaf.name} ki catalog & rate chahiye.`
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
         >
-          <div style={{ background: "#fff", color: "#111", padding: 20, borderRadius: 8, width: "100%", maxWidth: 420 }}>
-            <h3 style={{ marginTop: 0 }}>{quoteItem.leaf.bulkOnly ? "Bulk Order Inquiry" : "Quote Request"}</h3>
-            <p style={{ margin: "0 0 12px", fontSize: 14 }}>
-              <strong>{quoteItem.title}</strong> ({quoteItem.sku})
+          WhatsApp Quote
+        </a>
+      </div>
+
+      {quoteItem && (
+        <div className="modal-backdrop" onClick={() => setQuoteItem(null)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h3 style={{ marginTop: 0 }}>
+              {quoteItem.leaf.bulkOnly
+                ? "Bulk Order Rate / थोक रेट"
+                : "Rate Inquiry / रेट पूछें"}
+            </h3>
+            <p style={{ margin: "0 0 12px", color: "#52525b" }}>
+              {quoteItem.leaf.name} — <strong>{quoteItem.designNumber}</strong>
             </p>
-            <label style={{ display: "block", fontSize: 13, marginBottom: 8 }}>
-              {quoteItem.leaf.bulkOnly ? "Bulk Quantity (MOQ)" : "Estimated Quantity"}
-              <input value={qty} onChange={(e) => setQty(e.target.value)} style={{ width: "100%", padding: 8, marginTop: 4 }} />
+            <label>
+              {quoteItem.leaf.bulkOnly
+                ? "Quantity / नग (Bulk MOQ)"
+                : "Quantity / नग"}
+              <input
+                value={qty}
+                onChange={(e) => setQty(e.target.value)}
+                inputMode="numeric"
+              />
             </label>
-            <label style={{ display: "block", fontSize: 13, marginBottom: 12 }}>
-              Delivery City / PIN
-              <input value={cityPin} onChange={(e) => setCityPin(e.target.value)} placeholder="e.g. Agra 282001" style={{ width: "100%", padding: 8, marginTop: 4 }} />
+            <label>
+              City or PIN / शहर या पिनकोड
+              <input
+                value={cityPin}
+                onChange={(e) => setCityPin(e.target.value)}
+                placeholder="e.g. Agra 282001"
+              />
             </label>
-            <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
-              <button onClick={() => setQuoteItem(null)} style={{ padding: "8px 12px" }}>Close</button>
+            <div className="modal-actions">
+              <button type="button" onClick={() => setQuoteItem(null)}>
+                Close
+              </button>
               <button
-                onClick={() => {
-                  alert(`Saved inquiry draft: ${quoteItem.sku} | Qty: ${qty} | Location: ${cityPin || "N/A"}`);
-                  setQuoteItem(null);
+                type="button"
+                onClick={sendWhatsAppQuote}
+                style={{
+                  background: "#15803d",
+                  color: "#fff",
+                  border: 0,
                 }}
-                style={{ padding: "8px 12px", fontWeight: 700 }}
               >
-                Confirm Draft
+                Send on WhatsApp
               </button>
             </div>
           </div>
