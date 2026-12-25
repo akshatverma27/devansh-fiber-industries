@@ -9,6 +9,7 @@ import {
 import "./index.css";
 
 const SHOP_LOGO = "/images/shop-logo.jpeg";
+const ALSTONE_LOGO = "/images/alstone-logo.jpeg";
 const SHOP_WHATSAPP = "919412040584";
 const SHOP_PHONE = "+919997030555";
 const COMMON_SUMMARY =
@@ -104,14 +105,34 @@ export default function App() {
   const [showShopLightbox, setShowShopLightbox] = useState<boolean>(false);
   const [shopPhotoMissing, setShopPhotoMissing] = useState<boolean>(false);
   const [logoMissing, setLogoMissing] = useState<boolean>(false);
+  const [alstoneLogoMissing, setAlstoneLogoMissing] = useState<boolean>(false);
 
-  const visibleLeaves = useMemo(
-    () =>
-      selectedGroup === "All"
-        ? CATALOG_LEAVES
-        : CATALOG_LEAVES.filter((l) => l.group === selectedGroup),
-    [selectedGroup]
-  );
+  const visibleLeaves = useMemo(() => {
+    if (selectedGroup === "All") return CATALOG_LEAVES;
+    if (selectedGroup === "Alstone Products (WPC)") {
+      const alstoneLeaves = CATALOG_LEAVES.filter(
+        (l) => l.group === "Alstone Products (WPC)"
+      );
+      const totalAlstoneSlots = alstoneLeaves.reduce(
+        (sum, item) => sum + item.slotCount,
+        0
+      );
+      const baseLeaf = alstoneLeaves[0] ?? CATALOG_LEAVES[0];
+      return [
+        {
+          ...baseLeaf,
+          id: "alstone-all-products",
+          name: "Alstone WPC — All Products",
+          hindiName: "अल्स्टोन WPC — सभी उत्पाद",
+          shortLabel: "All Products",
+          subtitle: "Doors, frames, boards, louvers & designer WPC series",
+          slotCount: totalAlstoneSlots || 135,
+          stockNote: undefined,
+        },
+      ];
+    }
+    return CATALOG_LEAVES.filter((l) => l.group === selectedGroup);
+  }, [selectedGroup]);
 
   const activeLeaf = useMemo(
     () =>
@@ -123,6 +144,9 @@ export default function App() {
 
   const slots = useMemo(() => buildSlotsForLeaf(activeLeaf), [activeLeaf]);
   const shownSlots = slots.slice(0, visibleCount);
+  const isAlstoneSelected =
+    selectedGroup === "Alstone Products (WPC)" ||
+    activeLeaf.group === "Alstone Products (WPC)";
 
   const openQuote = (sku: string, designNumber: string) => {
     setQty(activeLeaf.bulkOnly ? "100" : "5");
@@ -326,9 +350,25 @@ export default function App() {
           <strong>थोक / Bulk Order Only:</strong> {activeLeaf.moqNote}
         </div>
       )}
-      {activeLeaf.stockNote && (
-        <div className="banner info">
-          <strong>दुकान नोट:</strong> {activeLeaf.stockNote}
+
+      {isAlstoneSelected && (
+        <div className="brand-showcase-strip">
+          {!alstoneLogoMissing && (
+            <img
+              src={ALSTONE_LOGO}
+              alt="Alstone WPC & Silicone Logo"
+              className="alstone-badge-logo"
+              onError={() => setAlstoneLogoMissing(true)}
+            />
+          )}
+          <div className="brand-showcase-copy">
+            <strong>Alstone WPC &amp; Silicone</strong>
+            <span>
+              {lang === "hi"
+                ? "दरवाज़े, चौखट, बोर्ड, लूवर्स व डिज़ाइनर WPC रेंज"
+                : "Doors, frames, boards, louvers & designer WPC series"}
+            </span>
+          </div>
         </div>
       )}
 

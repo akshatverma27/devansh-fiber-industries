@@ -330,10 +330,41 @@ body {
   color: #78350f;
 }
 
-.banner.info {
-  background: #eff6ff;
-  border: 1px solid #93c5fd;
-  color: #1e3a8a;
+.brand-showcase-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+
+.alstone-badge-logo {
+  width: 68px;
+  height: 46px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #f5b800;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.brand-showcase-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-showcase-copy strong {
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.brand-showcase-copy span {
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
 .section-head {
