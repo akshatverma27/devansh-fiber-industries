@@ -113,9 +113,9 @@ export const CATALOG_LEAVES: CategoryLeaf[] = [
     shortLabel: "Bulk Pots",
     subtitle: "Wholesale pots for nurseries, builders & landscapers",
     kind: "pot",
-    folder: "pots",
+    folder: "flower-pots-bulk",
     prefix: "DFI-PT",
-    slotCount: 25,
+    slotCount: 3,
     bulkOnly: true,
     moqNote: "Minimum bulk order applies; contact for wholesale rates & dispatch.",
   },
@@ -201,6 +201,17 @@ export function buildSlotsForLeaf(leaf: CategoryLeaf): CatalogSlot[] {
 
     if (leaf.folder === "fiber-bath-tubs") {
       const base = `/images/catalog/fiber-bath-tubs/design${n}bathtub`;
+      return {
+        sku,
+        designNumber,
+        title: `${leaf.shortLabel} • ${designNumber}`,
+        imagePath: `${base}.jpeg`,
+        fallbackImagePaths: [`${base}.jpg`, `${base}.webp`, `${base}.png`],
+      };
+    }
+
+    if (leaf.folder === "flower-pots-bulk") {
+      const base = `/images/catalog/flower-pots-bulk/design${n}flower`;
       return {
         sku,
         designNumber,
