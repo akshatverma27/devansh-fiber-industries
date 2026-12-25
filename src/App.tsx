@@ -8,6 +8,7 @@ import {
 } from "./data/catalog";
 import "./index.css";
 
+const SHOP_LOGO = "/images/shop-logo.jpeg";
 const SHOP_WHATSAPP = "919412040584";
 const SHOP_PHONE = "+919997030555";
 const COMMON_SUMMARY =
@@ -102,6 +103,7 @@ export default function App() {
   const [showWelcomeShop, setShowWelcomeShop] = useState<boolean>(true);
   const [showShopLightbox, setShowShopLightbox] = useState<boolean>(false);
   const [shopPhotoMissing, setShopPhotoMissing] = useState<boolean>(false);
+  const [logoMissing, setLogoMissing] = useState<boolean>(false);
 
   const visibleLeaves = useMemo(
     () =>
@@ -154,6 +156,14 @@ export default function App() {
             alt="Devansh Fiber Industries shop front — देवांश फाइबर इण्डस्ट्रीज़"
             onError={() => setShopPhotoMissing(true)}
           />
+          {!logoMissing && (
+            <img
+              className="welcome-logo-float"
+              src={SHOP_LOGO}
+              alt="Devansh Fiber Industries Logo"
+              onError={() => setLogoMissing(true)}
+            />
+          )}
           <div className="welcome-overlay">
             <span className="welcome-badge">देवांश फाइबर इण्डस्ट्रीज़ (वर्मा)</span>
             <h1>Devansh Fiber Industries</h1>
@@ -216,12 +226,22 @@ export default function App() {
         )}
 
         <div className="brand-row">
-          <div>
-            <h1 className="brand-title">Devansh Fiber Industries</h1>
-            <p className="brand-sub">
-              {lang !== "en" && "देवांश फाइबर इंडस्ट्रीज़ • "}
-              {COMMON_SUMMARY}
-            </p>
+          <div className="brand-id">
+            {!logoMissing && (
+              <img
+                src={SHOP_LOGO}
+                alt="Devansh Fiber Industries Logo"
+                className="brand-logo"
+                onError={() => setLogoMissing(true)}
+              />
+            )}
+            <div>
+              <h1 className="brand-title">Devansh Fiber Industries</h1>
+              <p className="brand-sub">
+                {lang !== "en" && "देवांश फाइबर इंडस्ट्रीज़ • "}
+                {COMMON_SUMMARY}
+              </p>
+            </div>
           </div>
 
           <div className="lang-toggle" aria-label="Language">
@@ -448,7 +468,7 @@ export default function App() {
               <input
                 value={cityPin}
                 onChange={(e) => setCityPin(e.target.value)}
-                placeholder="e.g. Meerut 250001"
+                placeholder="e.g. Haldwani 263139"
               />
             </label>
             <div className="modal-actions">
