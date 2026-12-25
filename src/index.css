@@ -131,7 +131,7 @@ body {
 .app-shell {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 14px 14px 104px;
+  padding: 14px 14px 96px;
 }
 
 .topbar {
@@ -532,24 +532,25 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
+  background: var(--surface);
   border-top: 1px solid var(--line);
-  padding: 10px 14px;
+  padding: 10px 12px;
   display: flex;
   gap: 10px;
   z-index: 30;
 }
 
-.sticky-bar a {
+.sticky-bar a,
+.sticky-bar button {
   flex: 1;
-  min-height: 46px;
-  border-radius: 12px;
+  min-height: 48px;
+  border-radius: 10px;
   display: grid;
   place-items: center;
   text-decoration: none;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  cursor: pointer;
 }
 
 .btn-call {
@@ -561,6 +562,7 @@ body {
 .btn-wa {
   background: var(--whatsapp);
   color: #fff;
+  border: 0;
 }
 
 .modal-backdrop {
