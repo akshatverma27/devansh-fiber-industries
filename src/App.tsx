@@ -172,14 +172,23 @@ export default function App() {
     }
   };
 
-  const sendDirectWhatsAppQuote = (slot: CatalogSlot) => {
-    const text = encodeURIComponent(
-      `Namaste Verma ji, mujhe ${activeLeaf.name} ki catalog & rate chahiye. (${slot.designNumber})`
-    );
+  const openWhatsApp = (message: string) => {
     window.open(
-      `https://wa.me/${SHOP_WHATSAPP}?text=${text}`,
+      `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`,
       "_blank",
       "noopener,noreferrer"
+    );
+  };
+
+  const sendDesignRateWhatsApp = (slot: CatalogSlot) => {
+    openWhatsApp(
+      `Namaste Verma ji, mujhe ${activeLeaf.name} ki (${slot.designNumber}) rate chahiye.`
+    );
+  };
+
+  const sendCategoryCatalogWhatsApp = () => {
+    openWhatsApp(
+      `Namaste Verma ji, mujhe ${activeLeaf.name} ki catalog & rate chahiye.`
     );
   };
 
@@ -262,7 +271,7 @@ export default function App() {
                 className="shop-view-btn"
                 onClick={() => setShowShopLightbox(true)}
               >
-                {lang === "hi" ? "बड़ा देखें" : "View Shop"}
+                View
               </button>
             </div>
           </div>
@@ -423,7 +432,7 @@ export default function App() {
                         setLightboxItem({ leaf: activeLeaf, slot, src: currentSrc })
                       }
                     >
-                      {lang === "hi" ? "बड़ा देखें" : "View Big"}
+                      View
                     </button>
                   </>
                 ) : (
@@ -445,7 +454,7 @@ export default function App() {
                 <button
                   type="button"
                   className={`quote-btn ${activeLeaf.bulkOnly ? "bulk" : ""}`}
-                  onClick={() => sendDirectWhatsAppQuote(slot)}
+                  onClick={() => sendDesignRateWhatsApp(slot)}
                 >
                   {activeLeaf.bulkOnly
                     ? lang === "hi"
@@ -483,16 +492,13 @@ export default function App() {
         <a className="btn-call" href={`tel:${SHOP_PHONE}`}>
           Call Shop / फ़ोन करें
         </a>
-        <a
+        <button
+          type="button"
           className="btn-wa"
-          href={`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(
-            `Namaste Verma ji, mujhe ${activeLeaf.name} ki catalog & rate chahiye.`
-          )}`}
-          target="_blank"
-          rel="noopener noreferrer"
+          onClick={sendCategoryCatalogWhatsApp}
         >
           WhatsApp Quote
-        </a>
+        </button>
       </div>
 
       {showShopLightbox && (
@@ -535,7 +541,7 @@ export default function App() {
               </button>
               <button
                 type="button"
-                onClick={() => sendDirectWhatsAppQuote(lightboxItem.slot)}
+                onClick={() => sendDesignRateWhatsApp(lightboxItem.slot)}
                 style={{
                   background: "#15803d",
                   color: "#fff",
