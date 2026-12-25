@@ -156,17 +156,19 @@ export default function App() {
             alt="Devansh Fiber Industries shop front — देवांश फाइबर इण्डस्ट्रीज़"
             onError={() => setShopPhotoMissing(true)}
           />
-          {!logoMissing && (
-            <img
-              className="welcome-logo-float"
-              src={SHOP_LOGO}
-              alt="Devansh Fiber Industries Logo"
-              onError={() => setLogoMissing(true)}
-            />
-          )}
           <div className="welcome-overlay">
             <span className="welcome-badge">देवांश फाइबर इण्डस्ट्रीज़ (वर्मा)</span>
-            <h1>Devansh Fiber Industries</h1>
+            <div className="welcome-brand-row">
+              {!logoMissing && (
+                <img
+                  className="welcome-logo"
+                  src={SHOP_LOGO}
+                  alt="Devansh Fiber Industries Logo"
+                  onError={() => setLogoMissing(true)}
+                />
+              )}
+              <h1>Devansh Fiber Industries</h1>
+            </div>
             <p>{COMMON_SUMMARY}</p>
             <p className="slogan-welcome">{SLOGANS.welcome}</p>
             <button type="button" className="enter-btn" onClick={enterCatalog}>
