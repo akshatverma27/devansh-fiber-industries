@@ -53,9 +53,9 @@ export const CATALOG_LEAVES: CategoryLeaf[] = [
     shortLabel: "Laminated Door",
     subtitle: "Wood-grain & decorative laminated finishes",
     kind: "door",
-    folder: "doors/laminated",
+    folder: "fiber-doors/laminated",
     prefix: "DFI-LD",
-    slotCount: 30,
+    slotCount: 11,
   },
   {
     id: "fiber-jali-doors",
@@ -65,9 +65,9 @@ export const CATALOG_LEAVES: CategoryLeaf[] = [
     shortLabel: "Jali Door",
     subtitle: "Ventilated mesh doors for main & balcony entry",
     kind: "door",
-    folder: "doors/jali",
+    folder: "fiber-doors/jali",
     prefix: "DFI-JD",
-    slotCount: 20,
+    slotCount: 4,
   },
   {
     id: "fiber-sheets-nalidar",
@@ -101,9 +101,9 @@ export const CATALOG_LEAVES: CategoryLeaf[] = [
     shortLabel: "Fiber Chaukhat",
     subtitle: "Moisture-proof door frames for wet & dry areas",
     kind: "frame",
-    folder: "frames",
+    folder: "fiber-chaukhat",
     prefix: "DFI-FR",
-    slotCount: 22,
+    slotCount: 4,
   },
   {
     id: "flower-pots-bulk",
@@ -199,8 +199,13 @@ export function buildSlotsForLeaf(leaf: CategoryLeaf): CatalogSlot[] {
       };
     }
 
-    if (leaf.folder === "fiber-sheets") {
-      const base = `/images/catalog/fiber-sheets/d${n}`;
+    if (
+      leaf.folder === "fiber-sheets" ||
+      leaf.folder === "fiber-doors/jali" ||
+      leaf.folder === "fiber-doors/laminated" ||
+      leaf.folder === "fiber-chaukhat"
+    ) {
+      const base = `/images/catalog/${leaf.folder}/d${n}`;
       return {
         sku,
         designNumber,
