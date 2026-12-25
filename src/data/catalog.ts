@@ -77,9 +77,9 @@ export const CATALOG_LEAVES: CategoryLeaf[] = [
     shortLabel: "Nalidar Sheet",
     subtitle: "Roofing, shed & daylight fiber sheets",
     kind: "sheet",
-    folder: "sheets/nalidar",
+    folder: "fiber-sheets",
     prefix: "DFI-SH",
-    slotCount: 24,
+    slotCount: 4,
   },
   {
     id: "fiber-bath-tubs",
@@ -190,6 +190,17 @@ export function buildSlotsForLeaf(leaf: CategoryLeaf): CatalogSlot[] {
 
     if (leaf.folder === "alstone-wpc") {
       const base = `/images/catalog/alstone-wpc/design${n}alstone`;
+      return {
+        sku,
+        designNumber,
+        title: `${leaf.shortLabel} • ${designNumber}`,
+        imagePath: `${base}.jpeg`,
+        fallbackImagePaths: [`${base}.jpg`, `${base}.webp`, `${base}.png`],
+      };
+    }
+
+    if (leaf.folder === "fiber-sheets") {
+      const base = `/images/catalog/fiber-sheets/d${n}`;
       return {
         sku,
         designNumber,
