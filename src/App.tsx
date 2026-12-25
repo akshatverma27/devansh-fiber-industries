@@ -107,32 +107,40 @@ export default function App() {
   const [logoMissing, setLogoMissing] = useState<boolean>(false);
   const [alstoneLogoMissing, setAlstoneLogoMissing] = useState<boolean>(false);
 
+  const alstoneAllLeaf = useMemo<CategoryLeaf>(() => {
+    const alstoneLeaves = CATALOG_LEAVES.filter(
+      (l) => l.group === "Alstone Products (WPC)"
+    );
+    const totalAlstoneSlots = alstoneLeaves.reduce(
+      (sum, item) => sum + item.slotCount,
+      0
+    );
+    const baseLeaf = alstoneLeaves[0] ?? CATALOG_LEAVES[0];
+    return {
+      ...baseLeaf,
+      id: "alstone-all-products",
+      group: "Alstone Products (WPC)",
+      name: "All Alstone(WPC) Product",
+      hindiName: "सभी अल्स्टोन (WPC) उत्पाद",
+      shortLabel: "All Alstone(WPC) Product",
+      subtitle: "Doors, frames, boards, louvers & designer WPC series",
+      slotCount: totalAlstoneSlots || 134,
+      stockNote: undefined,
+    };
+  }, []);
+
   const visibleLeaves = useMemo(() => {
-    if (selectedGroup === "All") return CATALOG_LEAVES;
-    if (selectedGroup === "Alstone Products (WPC)") {
-      const alstoneLeaves = CATALOG_LEAVES.filter(
-        (l) => l.group === "Alstone Products (WPC)"
-      );
-      const totalAlstoneSlots = alstoneLeaves.reduce(
-        (sum, item) => sum + item.slotCount,
-        0
-      );
-      const baseLeaf = alstoneLeaves[0] ?? CATALOG_LEAVES[0];
+    if (selectedGroup === "All") {
       return [
-        {
-          ...baseLeaf,
-          id: "alstone-all-products",
-          name: "Alstone WPC — All Products",
-          hindiName: "अल्स्टोन WPC — सभी उत्पाद",
-          shortLabel: "All Products",
-          subtitle: "Doors, frames, boards, louvers & designer WPC series",
-          slotCount: totalAlstoneSlots || 135,
-          stockNote: undefined,
-        },
+        ...CATALOG_LEAVES.filter((l) => l.group !== "Alstone Products (WPC)"),
+        alstoneAllLeaf,
       ];
     }
+    if (selectedGroup === "Alstone Products (WPC)") {
+      return [alstoneAllLeaf];
+    }
     return CATALOG_LEAVES.filter((l) => l.group === selectedGroup);
-  }, [selectedGroup]);
+  }, [selectedGroup, alstoneAllLeaf]);
 
   const activeLeaf = useMemo(
     () =>
@@ -309,9 +317,13 @@ export default function App() {
               onClick={() => {
                 setSelectedGroup(group);
                 setVisibleCount(12);
+                if (group === "Alstone Products (WPC)") {
+                  setActiveLeafId(alstoneAllLeaf.id);
+                  return;
+                }
                 const first =
                   group === "All"
-                    ? CATALOG_LEAVES[0]
+                    ? CATALOG_LEAVES.find((l) => l.group !== "Alstone Products (WPC)")
                     : CATALOG_LEAVES.find((l) => l.group === group);
                 if (first) setActiveLeafId(first.id);
               }}
