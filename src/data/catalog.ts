@@ -6,196 +6,194 @@ export type CategoryGroup =
   | "Flower Pots (Bulk Only)"
   | "Alstone Products (WPC)";
 
-export type VisualKind = "door" | "sheet" | "tub" | "frame" | "pot" | "wpc";
+export type VisualKind = "door" | "frame" | "sheet" | "tub" | "pot" | "wpc";
 
 export interface CategoryLeaf {
   id: string;
+  group: CategoryGroup;
   name: string;
   hindiName: string;
   shortLabel: string;
-  slug: string;
-  folder: string;
-  group: CategoryGroup;
-  kind: VisualKind;
   subtitle: string;
+  kind: VisualKind;
+  folder: string;
+  prefix: string;
+  slotCount: number;
   bulkOnly?: boolean;
   moqNote?: string;
   stockNote?: string;
-  slotCount: number; // 25-30 images per category/leaf
 }
 
-export const CATALOG_LEAVES: CategoryLeaf[] = [
-  {
-    id: "door-normal",
-    name: "Normal Fiber Door",
-    hindiName: "सादा फाइबर दरवाज़ा",
-    shortLabel: "Normal Door",
-    slug: "fiber-doors-normal",
-    folder: "fiber-doors/normal",
-    group: "Fiber Doors",
-    kind: "door",
-    subtitle: "Waterproof & termite-free everyday room/bathroom door",
-    slotCount: 28,
-  },
-  {
-    id: "door-laminated",
-    name: "Laminated Fiber Door",
-    hindiName: "लैमिनेटेड फाइबर दरवाज़ा",
-    shortLabel: "Laminated Door",
-    slug: "fiber-doors-laminated",
-    folder: "fiber-doors/laminated",
-    group: "Fiber Doors",
-    kind: "door",
-    subtitle: "Wood-finish & designer surface doors for main/bed rooms",
-    slotCount: 30,
-  },
-  {
-    id: "door-jali",
-    name: "Fiber Jali Door",
-    hindiName: "जाली वाला फाइबर दरवाज़ा",
-    shortLabel: "Jali Door",
-    slug: "fiber-doors-jali",
-    folder: "fiber-doors/jali",
-    group: "Fiber Doors",
-    kind: "door",
-    subtitle: "Airflow & mosquito-mesh fiber doors",
-    slotCount: 25,
-  },
-  {
-    id: "fiber-sheets",
-    name: "Fiber Sheets",
-    hindiName: "फाइबर शीट",
-    shortLabel: "Fiber Sheets",
-    slug: "fiber-sheets",
-    folder: "fiber-sheets",
-    group: "Fiber Sheets",
-    kind: "sheet",
-    subtitle: "Shed, balcony, courtyard & roofing sheets",
-    slotCount: 28,
-  },
-  {
-    id: "fiber-bath-tubs",
-    name: "Fiber Bath Tubs",
-    hindiName: "फाइबर बाथ टब",
-    shortLabel: "Bath Tubs",
-    slug: "fiber-bath-tubs",
-    folder: "fiber-bath-tubs",
-    group: "Fiber Bath Tubs",
-    kind: "tub",
-    subtitle: "Durable molded tubs for homes, hotels & projects",
-    slotCount: 25,
-  },
-  {
-    id: "fiber-chaukhat",
-    name: "Fiber Door Frame (Fiber Chaukhat)",
-    hindiName: "फाइबर चौखट (दरवाज़े का फ्रेम)",
-    shortLabel: "Chaukhat / Frame",
-    slug: "fiber-chaukhat",
-    folder: "fiber-chaukhat",
-    group: "Fiber Door Frame (Fiber Chaukhat)",
-    kind: "frame",
-    subtitle: "Rot-proof frames that hold screws firmly without swelling",
-    slotCount: 26,
-  },
-  {
-    id: "flower-pots-bulk",
-    name: "Flower Pots (Bulk Order Only)",
-    hindiName: "गमले (सिर्फ थोक / Bulk ऑर्डर)",
-    shortLabel: "Bulk Pots",
-    slug: "flower-pots-bulk",
-    folder: "flower-pots-bulk",
-    group: "Flower Pots (Bulk Only)",
-    kind: "pot",
-    subtitle: "Wholesale lots for nurseries, builders, parks & dealers",
-    bulkOnly: true,
-    moqNote: "Wholesale / Bulk MOQ required — no retail single-piece checkout",
-    slotCount: 30,
-  },
-  {
-    id: "alstone-doors",
-    name: "Alstone WPC — Doors & Shutters",
-    hindiName: "अल्स्टोन WPC दरवाज़े",
-    shortLabel: "WPC Doors",
-    slug: "alstone-doors",
-    folder: "alstone-wpc/doors-shutters",
-    group: "Alstone Products (WPC)",
-    kind: "wpc",
-    subtitle: "Heavy-duty WPC shutters & door options",
-    stockNote: "Verify current authorized distributor SKUs",
-    slotCount: 28,
-  },
-  {
-    id: "alstone-frames",
-    name: "Alstone WPC — Frames & Windows",
-    hindiName: "अल्स्टोन WPC चौखट व खिड़की",
-    shortLabel: "WPC Frames",
-    slug: "alstone-frames",
-    folder: "alstone-wpc/frames-windows",
-    group: "Alstone Products (WPC)",
-    kind: "wpc",
-    subtitle: "Weather-resistant frames & window sections",
-    stockNote: "Verify current authorized distributor SKUs",
-    slotCount: 25,
-  },
-  {
-    id: "alstone-boards",
-    name: "Alstone WPC — Boards & Sheets",
-    hindiName: "अल्स्टोन WPC बोर्ड व शीट",
-    shortLabel: "WPC Boards",
-    slug: "alstone-boards",
-    folder: "alstone-wpc/boards-sheets",
-    group: "Alstone Products (WPC)",
-    kind: "wpc",
-    subtitle: "Interior partitions, cabinets & paneling boards",
-    stockNote: "Verify current authorized distributor SKUs",
-    slotCount: 26,
-  },
-  {
-    id: "alstone-louvers",
-    name: "Alstone WPC — Louvers & Cladding",
-    hindiName: "अल्स्टोन WPC लूवर्स व क्लैडिंग",
-    shortLabel: "WPC Louvers",
-    slug: "alstone-louvers",
-    folder: "alstone-wpc/louvers-cladding",
-    group: "Alstone Products (WPC)",
-    kind: "wpc",
-    subtitle: "Wall panels & elevation slats",
-    stockNote: "Verify current authorized distributor SKUs",
-    slotCount: 30,
-  },
-  {
-    id: "alstone-series",
-    name: "Alstone WPC — Architectural Series",
-    hindiName: "अल्स्टोन डिज़ाइनर सीरीज़",
-    shortLabel: "Designer Series",
-    slug: "alstone-series",
-    folder: "alstone-wpc/architectural-series",
-    group: "Alstone Products (WPC)",
-    kind: "wpc",
-    subtitle: "StoneArc, 3D Panel, Anometa, Interio, Classic, Fuel Pro (subject to catalogue)",
-    stockNote: "StoneArc, 3D Panel, Anometa, Interio, Classic, Fuel Pro (subject to catalogue)",
-    slotCount: 25,
-  },
-];
-
-export interface ProductSlot {
+export interface CatalogSlot {
   sku: string;
   designNumber: string;
   title: string;
   imagePath: string;
-  fallbackSvg: string;
 }
 
-export function buildSlotsForLeaf(leaf: CategoryLeaf): ProductSlot[] {
+export const CATALOG_LEAVES: CategoryLeaf[] = [
+  {
+    id: "fiber-normal-doors",
+    group: "Fiber Doors",
+    name: "Fiber Normal Doors",
+    hindiName: "साधारण फाइबर दरवाज़े",
+    shortLabel: "Normal Door",
+    subtitle: "Waterproof & termite-free everyday doors",
+    kind: "door",
+    folder: "doors/normal",
+    prefix: "DFI-ND",
+    slotCount: 28,
+  },
+  {
+    id: "fiber-laminated-doors",
+    group: "Fiber Doors",
+    name: "Fiber Laminated Doors",
+    hindiName: "लैमिनेटेड फाइबर दरवाज़े",
+    shortLabel: "Laminated Door",
+    subtitle: "Wood-grain & decorative laminated finishes",
+    kind: "door",
+    folder: "doors/laminated",
+    prefix: "DFI-LD",
+    slotCount: 30,
+  },
+  {
+    id: "fiber-jali-doors",
+    group: "Fiber Doors",
+    name: "Fiber Jali Doors",
+    hindiName: "जाली वाले फाइबर दरवाज़े",
+    shortLabel: "Jali Door",
+    subtitle: "Ventilated mesh doors for main & balcony entry",
+    kind: "door",
+    folder: "doors/jali",
+    prefix: "DFI-JD",
+    slotCount: 20,
+  },
+  {
+    id: "fiber-sheets-nalidar",
+    group: "Fiber Sheets",
+    name: "Fiber Sheets (Nalidar / Corrugated)",
+    hindiName: "नालीदार फाइबर शीट",
+    shortLabel: "Nalidar Sheet",
+    subtitle: "Roofing, shed & daylight fiber sheets",
+    kind: "sheet",
+    folder: "sheets/nalidar",
+    prefix: "DFI-SH",
+    slotCount: 24,
+  },
+  {
+    id: "fiber-bath-tubs",
+    group: "Fiber Bath Tubs",
+    name: "Fiber Bath Tubs",
+    hindiName: "फाइबर बाथ टब",
+    shortLabel: "Bath Tubs",
+    subtitle: "Molded fiberglass tubs for homes & hotels",
+    kind: "tub",
+    folder: "tubs",
+    prefix: "DFI-TB",
+    slotCount: 16,
+  },
+  {
+    id: "fiber-door-frames",
+    group: "Fiber Door Frame (Fiber Chaukhat)",
+    name: "Fiber Door Frames (Chaukhat)",
+    hindiName: "फाइबर चौखट",
+    shortLabel: "Fiber Chaukhat",
+    subtitle: "Moisture-proof door frames for wet & dry areas",
+    kind: "frame",
+    folder: "frames",
+    prefix: "DFI-FR",
+    slotCount: 22,
+  },
+  {
+    id: "flower-pots-bulk",
+    group: "Flower Pots (Bulk Only)",
+    name: "Flower Pots (Bulk Only)",
+    hindiName: "थोक गमले (केवल बल्क)",
+    shortLabel: "Bulk Pots",
+    subtitle: "Wholesale pots for nurseries, builders & landscapers",
+    kind: "pot",
+    folder: "pots",
+    prefix: "DFI-PT",
+    slotCount: 25,
+    bulkOnly: true,
+    moqNote: "Minimum bulk order applies; contact for wholesale rates & dispatch.",
+  },
+  {
+    id: "alstone-wpc-doors",
+    group: "Alstone Products (WPC)",
+    name: "Alstone WPC — Doors & Shutters",
+    hindiName: "अल्स्टोन WPC दरवाज़े",
+    shortLabel: "WPC Doors",
+    subtitle: "Heavy-duty WPC shutters & door options",
+    kind: "wpc",
+    folder: "alstone-wpc",
+    prefix: "DFI-AWD",
+    slotCount: 5,
+  },
+  {
+    id: "alstone-wpc-frames",
+    group: "Alstone Products (WPC)",
+    name: "Alstone WPC — Frames",
+    hindiName: "अल्स्टोन WPC चौखट",
+    shortLabel: "WPC Frames",
+    subtitle: "Structural WPC chaukhat profiles",
+    kind: "wpc",
+    folder: "alstone-wpc",
+    prefix: "DFI-AWF",
+    slotCount: 0,
+  },
+  {
+    id: "alstone-wpc-boards",
+    group: "Alstone Products (WPC)",
+    name: "Alstone WPC — Boards",
+    hindiName: "अल्स्टोन WPC बोर्ड",
+    shortLabel: "WPC Boards",
+    subtitle: "Dense WPC boards for cabinets & partitions",
+    kind: "wpc",
+    folder: "alstone-wpc",
+    prefix: "DFI-AWB",
+    slotCount: 0,
+  },
+  {
+    id: "alstone-wpc-louvers",
+    group: "Alstone Products (WPC)",
+    name: "Alstone WPC — Louvers",
+    hindiName: "अल्स्टोन WPC लूवर्स",
+    shortLabel: "WPC Louvers",
+    subtitle: "Interior & exterior architectural louvers",
+    kind: "wpc",
+    folder: "alstone-wpc",
+    prefix: "DFI-AWL",
+    slotCount: 0,
+  },
+  {
+    id: "alstone-wpc-designer",
+    group: "Alstone Products (WPC)",
+    name: "Alstone WPC — Designer Series",
+    hindiName: "अल्स्टोन WPC डिज़ाइनर सीरीज़",
+    shortLabel: "Designer Series",
+    subtitle: "Featured Alstone WPC finishes",
+    kind: "wpc",
+    folder: "alstone-wpc",
+    prefix: "DFI-AWX",
+    slotCount: 0,
+  },
+];
+
+export function buildSlotsForLeaf(leaf: CategoryLeaf): CatalogSlot[] {
   return Array.from({ length: leaf.slotCount }, (_, idx) => {
     const num = String(idx + 1).padStart(2, "0");
-    const label = encodeURIComponent(`${leaf.name} #${num}`);
+    const designNumber = `Design ${num}`;
+    const sku = `${leaf.prefix}-${num}`;
+    const imagePath =
+      leaf.folder === "alstone-wpc"
+        ? `/images/catalog/alstone-wpc/design${idx + 1}alstone.jpeg`
+        : `/images/catalog/${leaf.folder}/${num}.webp`;
     return {
-      sku: `${leaf.slug.toUpperCase().replace(/-/g, "_")}_${num}`,
-      designNumber: `Design ${num}`,
-      title: `${leaf.shortLabel} — Design ${num}`,
-      imagePath: `/images/catalog/${leaf.folder}/${num}.webp`,
-      fallbackSvg: `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='420'><rect width='100%25' height='100%25' fill='%231e293b'/><text x='50%25' y='46%25' fill='%23f8fafc' font-size='22' font-family='sans-serif' text-anchor='middle'>${label}</text><text x='50%25' y='58%25' fill='%2394a3b8' font-size='15' font-family='sans-serif' text-anchor='middle'>Drop ${num}.webp in folder</text></svg>`,
+      sku,
+      designNumber,
+      title: `${leaf.shortLabel} • ${designNumber}`,
+      imagePath,
     };
   });
 }

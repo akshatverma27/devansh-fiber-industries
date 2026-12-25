@@ -124,7 +124,7 @@ export default function App() {
       hindiName: "सभी अल्स्टोन (WPC) उत्पाद",
       shortLabel: "All Alstone(WPC) Product",
       subtitle: "Doors, frames, boards, louvers & designer WPC series",
-      slotCount: totalAlstoneSlots || 134,
+      slotCount: totalAlstoneSlots || 5,
       stockNote: undefined,
     };
   }, []);
