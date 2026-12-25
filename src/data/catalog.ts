@@ -89,9 +89,9 @@ export const CATALOG_LEAVES: CategoryLeaf[] = [
     shortLabel: "Bath Tubs",
     subtitle: "Molded fiberglass tubs for homes & hotels",
     kind: "tub",
-    folder: "tubs",
+    folder: "fiber-bath-tubs",
     prefix: "DFI-TB",
-    slotCount: 16,
+    slotCount: 2,
   },
   {
     id: "fiber-door-frames",
@@ -190,6 +190,17 @@ export function buildSlotsForLeaf(leaf: CategoryLeaf): CatalogSlot[] {
 
     if (leaf.folder === "alstone-wpc") {
       const base = `/images/catalog/alstone-wpc/design${n}alstone`;
+      return {
+        sku,
+        designNumber,
+        title: `${leaf.shortLabel} • ${designNumber}`,
+        imagePath: `${base}.jpeg`,
+        fallbackImagePaths: [`${base}.jpg`, `${base}.webp`, `${base}.png`],
+      };
+    }
+
+    if (leaf.folder === "fiber-bath-tubs") {
+      const base = `/images/catalog/fiber-bath-tubs/design${n}bathtub`;
       return {
         sku,
         designNumber,
