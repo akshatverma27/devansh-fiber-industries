@@ -218,15 +218,19 @@ body {
 
 .brand-title {
   margin: 0;
-  font-size: clamp(1.3rem, 4.4vw, 1.95rem);
+  font-size: clamp(1.45rem, 5vw, 2.1rem);
+  font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
+  color: #b91c1c;
 }
 
 .brand-sub {
-  margin: 4px 0 0;
-  font-size: 0.9rem;
-  color: var(--muted);
+  margin: 5px 0 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
 }
 
 .slogan-strip {
