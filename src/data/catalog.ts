@@ -79,7 +79,7 @@ export const CATALOG_LEAVES: CategoryLeaf[] = [
     kind: "sheet",
     folder: "fiber-sheets",
     prefix: "DFI-SH",
-    slotCount: 4,
+    slotCount: 8,
   },
   {
     id: "fiber-bath-tubs",
@@ -91,7 +91,7 @@ export const CATALOG_LEAVES: CategoryLeaf[] = [
     kind: "tub",
     folder: "fiber-bath-tubs",
     prefix: "DFI-TB",
-    slotCount: 2,
+    slotCount: 5,
   },
   {
     id: "fiber-door-frames",
@@ -211,7 +211,8 @@ export function buildSlotsForLeaf(leaf: CategoryLeaf): CatalogSlot[] {
     }
 
     if (leaf.folder === "fiber-bath-tubs") {
-      const base = `/images/catalog/fiber-bath-tubs/design${n}bathtub`;
+      const filename = n <= 2 ? `design${n}bathtub` : `d${n}`;
+      const base = `/images/catalog/fiber-bath-tubs/${filename}`;
       return {
         sku,
         designNumber,
