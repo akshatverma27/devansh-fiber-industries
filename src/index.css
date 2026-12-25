@@ -414,12 +414,29 @@ body {
   background: #ebe7de;
   display: grid;
   place-items: center;
+  overflow: hidden;
 }
 
 .card-visual img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+
+.card-view-btn {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(0, 0, 0, 0.68);
+  color: #fff;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .placeholder-art {
@@ -570,23 +587,6 @@ body {
   object-fit: contain;
   border-radius: 12px;
   background: #111;
-}
-
-.modal-card label {
-  display: block;
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 12px;
-}
-
-.modal-card input {
-  width: 100%;
-  margin-top: 6px;
-  min-height: 44px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid #cbd5e1;
-  font-size: 1rem;
 }
 
 .modal-actions {

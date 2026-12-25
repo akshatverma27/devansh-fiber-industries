@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import {
   buildSlotsForLeaf,
   CATALOG_LEAVES,
+  type CatalogSlot,
   type CategoryGroup,
   type CategoryLeaf,
   type VisualKind,
@@ -93,14 +94,13 @@ export default function App() {
   const [selectedGroup, setSelectedGroup] = useState<"All" | CategoryGroup>("All");
   const [activeLeafId, setActiveLeafId] = useState<string>(CATALOG_LEAVES[0].id);
   const [visibleCount, setVisibleCount] = useState<number>(12);
-  const [quoteItem, setQuoteItem] = useState<{
+  const [imageStage, setImageStage] = useState<Record<string, number>>({});
+  const [imageFailed, setImageFailed] = useState<Record<string, boolean>>({});
+  const [lightboxItem, setLightboxItem] = useState<{
     leaf: CategoryLeaf;
-    sku: string;
-    designNumber: string;
+    slot: CatalogSlot;
+    src: string;
   } | null>(null);
-  const [qty, setQty] = useState<string>("50");
-  const [cityPin, setCityPin] = useState<string>("");
-  const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
   const [showWelcomeShop, setShowWelcomeShop] = useState<boolean>(true);
   const [showShopLightbox, setShowShopLightbox] = useState<boolean>(false);
   const [shopPhotoMissing, setShopPhotoMissing] = useState<boolean>(false);
@@ -156,27 +156,36 @@ export default function App() {
     selectedGroup === "Alstone Products (WPC)" ||
     activeLeaf.group === "Alstone Products (WPC)";
 
-  const openQuote = (sku: string, designNumber: string) => {
-    setQty(activeLeaf.bulkOnly ? "100" : "5");
-    setQuoteItem({ leaf: activeLeaf, sku, designNumber });
+  const getSlotSrc = (slot: CatalogSlot) => {
+    const candidates = [slot.imagePath, ...(slot.fallbackImagePaths ?? [])];
+    const stage = imageStage[slot.sku] ?? 0;
+    return candidates[Math.min(stage, candidates.length - 1)];
   };
 
-  const enterCatalog = () => {
-    setShowWelcomeShop(false);
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  const handleSlotImageError = (slot: CatalogSlot) => {
+    const candidates = [slot.imagePath, ...(slot.fallbackImagePaths ?? [])];
+    const currentStage = imageStage[slot.sku] ?? 0;
+    if (currentStage + 1 < candidates.length) {
+      setImageStage((prev) => ({ ...prev, [slot.sku]: currentStage + 1 }));
+    } else {
+      setImageFailed((prev) => ({ ...prev, [slot.sku]: true }));
+    }
   };
 
-  const sendWhatsAppQuote = () => {
-    if (!quoteItem) return;
+  const sendDirectWhatsAppQuote = (slot: CatalogSlot) => {
     const text = encodeURIComponent(
-      `Namaste Verma ji, mujhe rate chahiye:\nItem: ${quoteItem.leaf.name} (${quoteItem.designNumber})\nQty: ${qty}\nArea/PIN: ${cityPin || "Not shared"}`
+      `Namaste Verma ji, mujhe ${activeLeaf.name} ki catalog & rate chahiye. (${slot.designNumber})`
     );
     window.open(
       `https://wa.me/${SHOP_WHATSAPP}?text=${text}`,
       "_blank",
       "noopener,noreferrer"
     );
-    setQuoteItem(null);
+  };
+
+  const enterCatalog = () => {
+    setShowWelcomeShop(false);
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   };
 
   if (showWelcomeShop && !shopPhotoMissing) {
@@ -391,23 +400,33 @@ export default function App() {
 
       <main className="grid">
         {shownSlots.map((slot) => {
-          const hasPhoto = Boolean(loadedImages[slot.sku]);
+          const isFallbackIcon = Boolean(imageFailed[slot.sku]);
+          const currentSrc = getSlotSrc(slot);
           return (
             <article className="card" key={slot.sku}>
               <div className="card-visual">
-                <img
-                  src={slot.imagePath}
-                  alt={slot.title}
-                  loading="lazy"
-                  onLoad={() =>
-                    setLoadedImages((prev) => ({ ...prev, [slot.sku]: true }))
-                  }
-                  onError={() =>
-                    setLoadedImages((prev) => ({ ...prev, [slot.sku]: false }))
-                  }
-                  style={{ display: hasPhoto ? "block" : "none" }}
-                />
-                {!hasPhoto && (
+                {!isFallbackIcon ? (
+                  <>
+                    <img
+                      src={currentSrc}
+                      alt={slot.title}
+                      loading="lazy"
+                      onClick={() =>
+                        setLightboxItem({ leaf: activeLeaf, slot, src: currentSrc })
+                      }
+                      onError={() => handleSlotImageError(slot)}
+                    />
+                    <button
+                      type="button"
+                      className="card-view-btn"
+                      onClick={() =>
+                        setLightboxItem({ leaf: activeLeaf, slot, src: currentSrc })
+                      }
+                    >
+                      {lang === "hi" ? "बड़ा देखें" : "View Big"}
+                    </button>
+                  </>
+                ) : (
                   <div className="placeholder-art">
                     <CategoryIcon kind={activeLeaf.kind} />
                     <span className="placeholder-tag">{slot.designNumber}</span>
@@ -426,7 +445,7 @@ export default function App() {
                 <button
                   type="button"
                   className={`quote-btn ${activeLeaf.bulkOnly ? "bulk" : ""}`}
-                  onClick={() => openQuote(slot.sku, slot.designNumber)}
+                  onClick={() => sendDirectWhatsAppQuote(slot)}
                 >
                   {activeLeaf.bulkOnly
                     ? lang === "hi"
@@ -496,49 +515,34 @@ export default function App() {
         </div>
       )}
 
-      {quoteItem && (
-        <div className="modal-backdrop" onClick={() => setQuoteItem(null)}>
+      {lightboxItem && (
+        <div className="modal-backdrop" onClick={() => setLightboxItem(null)}>
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <h3 style={{ marginTop: 0 }}>
-              {quoteItem.leaf.bulkOnly
-                ? "Bulk Order Rate / थोक रेट"
-                : "Rate Inquiry / रेट पूछें"}
+            <h3 style={{ marginTop: 0, marginBottom: 4 }}>
+              {lightboxItem.leaf.name}
             </h3>
-            <p style={{ margin: "0 0 12px", color: "#52525b" }}>
-              {quoteItem.leaf.name} — <strong>{quoteItem.designNumber}</strong>
+            <p style={{ margin: "0 0 10px", color: "#52525b", fontWeight: 600 }}>
+              {lightboxItem.slot.designNumber} • {lightboxItem.slot.sku}
             </p>
-            <label>
-              {quoteItem.leaf.bulkOnly
-                ? "Quantity / नग (Bulk MOQ)"
-                : "Quantity / नग"}
-              <input
-                value={qty}
-                onChange={(e) => setQty(e.target.value)}
-                inputMode="numeric"
-              />
-            </label>
-            <label>
-              City or PIN / शहर या पिनकोड
-              <input
-                value={cityPin}
-                onChange={(e) => setCityPin(e.target.value)}
-                placeholder="e.g. Haldwani 263139"
-              />
-            </label>
-            <div className="modal-actions">
-              <button type="button" onClick={() => setQuoteItem(null)}>
-                Close
+            <img
+              className="lightbox-img"
+              src={lightboxItem.src}
+              alt={lightboxItem.slot.title}
+            />
+            <div className="modal-actions" style={{ marginTop: 12 }}>
+              <button type="button" onClick={() => setLightboxItem(null)}>
+                {lang === "hi" ? "बंद करें" : "Close"}
               </button>
               <button
                 type="button"
-                onClick={sendWhatsAppQuote}
+                onClick={() => sendDirectWhatsAppQuote(lightboxItem.slot)}
                 style={{
                   background: "#15803d",
                   color: "#fff",
                   border: 0,
                 }}
               >
-                Send on WhatsApp
+                WhatsApp Rate
               </button>
             </div>
           </div>

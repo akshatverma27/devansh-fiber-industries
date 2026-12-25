@@ -29,6 +29,7 @@ export interface CatalogSlot {
   designNumber: string;
   title: string;
   imagePath: string;
+  fallbackImagePaths?: string[];
 }
 
 export const CATALOG_LEAVES: CategoryLeaf[] = [
@@ -182,18 +183,29 @@ export const CATALOG_LEAVES: CategoryLeaf[] = [
 
 export function buildSlotsForLeaf(leaf: CategoryLeaf): CatalogSlot[] {
   return Array.from({ length: leaf.slotCount }, (_, idx) => {
-    const num = String(idx + 1).padStart(2, "0");
+    const n = idx + 1;
+    const num = String(n).padStart(2, "0");
     const designNumber = `Design ${num}`;
     const sku = `${leaf.prefix}-${num}`;
-    const imagePath =
-      leaf.folder === "alstone-wpc"
-        ? `/images/catalog/alstone-wpc/design${idx + 1}alstone.jpeg`
-        : `/images/catalog/${leaf.folder}/${num}.webp`;
+
+    if (leaf.folder === "alstone-wpc") {
+      const base = `/images/catalog/alstone-wpc/design${n}alstone`;
+      return {
+        sku,
+        designNumber,
+        title: `${leaf.shortLabel} • ${designNumber}`,
+        imagePath: `${base}.jpeg`,
+        fallbackImagePaths: [`${base}.jpg`, `${base}.webp`, `${base}.png`],
+      };
+    }
+
+    const base = `/images/catalog/${leaf.folder}/${num}`;
     return {
       sku,
       designNumber,
       title: `${leaf.shortLabel} • ${designNumber}`,
-      imagePath,
+      imagePath: `${base}.webp`,
+      fallbackImagePaths: [`${base}.jpeg`, `${base}.jpg`],
     };
   });
 }
