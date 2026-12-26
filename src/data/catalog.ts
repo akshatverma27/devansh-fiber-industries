@@ -85,8 +85,8 @@ const NORMAL_DOOR_FILES = [
   "WhatsApp Image 2026-12-26 at 10.41.53 AM (2).jpeg",
   "WhatsApp Image 2026-12-26 at 10.41.53 AM.jpeg",
   "WhatsApp Image 2026-12-26 at 10.41.54 AM (1).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.54 AM (2).jpeg",
   "WhatsApp Image 2026-12-26 at 10.41.54 AM.jpeg",
-  "WhatsApp Image 2026-12-26 at 10.41.55 AM (1).jpeg",
   "WhatsApp Image 2026-12-26 at 10.41.55 AM.jpeg",
 ] as const;
 

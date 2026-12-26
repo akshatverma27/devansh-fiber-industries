@@ -93,7 +93,6 @@ export default function App() {
   const [lang, setLang] = useState<"both" | "hi" | "en">("both");
   const [selectedGroup, setSelectedGroup] = useState<"All" | CategoryGroup>("All");
   const [activeLeafId, setActiveLeafId] = useState<string>(CATALOG_LEAVES[0].id);
-  const [visibleCount, setVisibleCount] = useState<number>(12);
   const [imageStage, setImageStage] = useState<Record<string, number>>({});
   const [imageFailed, setImageFailed] = useState<Record<string, boolean>>({});
   const [lightboxItem, setLightboxItem] = useState<{
@@ -151,7 +150,7 @@ export default function App() {
   );
 
   const slots = useMemo(() => buildSlotsForLeaf(activeLeaf), [activeLeaf]);
-  const shownSlots = slots.slice(0, visibleCount);
+  const shownSlots = slots;
   const isAlstoneSelected =
     selectedGroup === "Alstone Products (WPC)" ||
     activeLeaf.group === "Alstone Products (WPC)";
@@ -334,7 +333,6 @@ export default function App() {
               className={`chip-btn ${selectedGroup === group ? "active" : ""}`}
               onClick={() => {
                 setSelectedGroup(group);
-                setVisibleCount(12);
                 if (group === "Alstone Products (WPC)") {
                   setActiveLeafId(alstoneAllLeaf.id);
                   return;
@@ -366,7 +364,6 @@ export default function App() {
               className={`chip-btn ${leaf.id === activeLeaf.id ? "active" : ""}`}
               onClick={() => {
                 setActiveLeafId(leaf.id);
-                setVisibleCount(12);
               }}
             >
               {lang === "hi" ? leaf.hindiName : leaf.shortLabel} ({leaf.slotCount})
@@ -469,22 +466,6 @@ export default function App() {
           );
         })}
       </main>
-
-      {visibleCount < slots.length && (
-        <div className="load-more-wrap">
-          <button
-            type="button"
-            className="load-more-btn"
-            onClick={() =>
-              setVisibleCount((c) => Math.min(c + 12, slots.length))
-            }
-          >
-            {lang === "hi"
-              ? `और डिज़ाइन देखें (${slots.length - visibleCount} बाकी)`
-              : `Show More Designs (${slots.length - visibleCount} left)`}
-          </button>
-        </div>
-      )}
 
       <p className="slogan-footer">{SLOGANS.belowLoadMore}</p>
 
