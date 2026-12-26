@@ -32,6 +32,64 @@ export interface CatalogSlot {
   fallbackImagePaths?: string[];
 }
 
+const NORMAL_DOOR_FOLDER =
+  "fiber-doors/normal/WhatsApp Unknown 2026-12-26 at 10.42.28 AM";
+
+// Ordered for variety: alternating colors/finishes first, multi-door/stack shots last.
+const NORMAL_DOOR_FILES = [
+  "WhatsApp Image 2026-12-26 at 10.40.16 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.40.17 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.03 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.04 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.09 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.11 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.13 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.14 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.15 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.37 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.38 AM (1).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.38 AM (2).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.38 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.39 AM (1).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.39 AM (2).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.39 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.40 AM (1).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.40 AM (2).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.40 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.41 AM (1).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.41 AM (2).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.41 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.42 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.43 AM (1).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.43 AM (2).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.43 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.44 AM (1).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.44 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.45 AM (1).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.45 AM (2).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.45 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.46 AM (1).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.46 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.47 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.48 AM (1).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.48 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.49 AM (1).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.49 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.50 AM (1).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.50 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.51 AM (1).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.51 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.52 AM (1).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.52 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.53 AM (1).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.53 AM (2).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.53 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.54 AM (1).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.54 AM.jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.55 AM (1).jpeg",
+  "WhatsApp Image 2026-12-26 at 10.41.55 AM.jpeg",
+] as const;
+
 export const CATALOG_LEAVES: CategoryLeaf[] = [
   {
     id: "fiber-normal-doors",
@@ -41,9 +99,9 @@ export const CATALOG_LEAVES: CategoryLeaf[] = [
     shortLabel: "Normal Door",
     subtitle: "Waterproof & termite-free everyday doors",
     kind: "door",
-    folder: "doors/normal",
+    folder: NORMAL_DOOR_FOLDER,
     prefix: "DFI-ND",
-    slotCount: 28,
+    slotCount: NORMAL_DOOR_FILES.length,
   },
   {
     id: "fiber-laminated-doors",
@@ -187,6 +245,20 @@ export function buildSlotsForLeaf(leaf: CategoryLeaf): CatalogSlot[] {
     const num = String(n).padStart(2, "0");
     const designNumber = `Design ${num}`;
     const sku = `${leaf.prefix}-${num}`;
+
+    if (leaf.folder === NORMAL_DOOR_FOLDER) {
+      const file = NORMAL_DOOR_FILES[idx];
+      const encoded = encodeURIComponent(file);
+      return {
+        sku,
+        designNumber,
+        title: `${leaf.shortLabel} • ${designNumber}`,
+        imagePath: `/images/catalog/${NORMAL_DOOR_FOLDER}/${encoded}`,
+        fallbackImagePaths: [
+          `/images/catalog/${NORMAL_DOOR_FOLDER}/${file}`,
+        ],
+      };
+    }
 
     if (leaf.folder === "alstone-wpc") {
       const base = `/images/catalog/alstone-wpc/design${n}alstone`;
